@@ -135,7 +135,7 @@ function State.getActiveConvention()
     if settings and settings.activeConvention then
         return settings.activeConvention
     end
-    return defaultConvention
+    return "{transportType} {cargoTypes}-{townNames}-{lineType}-{lineNumber}"
 end
 
 function State.getTagPrefix()
