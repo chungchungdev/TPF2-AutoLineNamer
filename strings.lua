@@ -1,6 +1,7 @@
 function data()
     return {
         en = {
+            ["mod_name"] = "Auto Line Namer 0.2.0",
             ["mod_description"] = "Automatically names new lines based on customizable naming conventions",
 
             -- Settings Window
@@ -330,6 +331,7 @@ function data()
             "Önizleme, şablonu veya ilgili ayarları değiştirirken canlı olarak güncellenir",
         },
         zh_HK = {
+            ["mod_name"] = "自動命名路線 0.2.0",
             ["mod_description"] = "根據自訂規則自動更改路線名稱",
 
             -- Settings Window

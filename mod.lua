@@ -2,7 +2,7 @@
 function data()
     return {
         info = {
-            name = "Auto Line Namer 0.2.0",
+            name = _("mod_name"),
             description = _("mod_description"),
             authors = {
                 {
