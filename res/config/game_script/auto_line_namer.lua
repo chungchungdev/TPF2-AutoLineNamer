@@ -3,8 +3,6 @@ local log = require 'abajuradam/logging'
 local ALNHelper = require 'abajuradam/auto_line_namer_helper'
 local GUIHelper = require 'abajuradam/auto_line_namer_gui'
 
-State.init()
-
 local lastUpdate = 0
 
 -- Rename lines based on generated name
@@ -31,6 +29,8 @@ end
 
 ---@diagnostic disable-next-line: lowercase-global
 function data()
+    State.init(_)
+
     return {
         update = function()
             if not State.getAutoUpdateEnabled() then
@@ -67,7 +67,7 @@ function data()
             if loadedState then
                 log.debug("Loading saved state")
                 -- Initialize state first
-                State.init()
+                State.init(_)
                 -- Update all settings from loaded state
                 for key, value in pairs(loadedState) do
                     if type(value) == "table" then

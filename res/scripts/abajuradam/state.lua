@@ -19,8 +19,45 @@ local State = {
     autoLineNamerSettings = nil -- Will be initialized in init()
 }
 
+local translate = nil
+local defaultTransportType = {
+    roadPassenger = "Bus",  -- road passenger
+    roadCargo = "RC",       -- road cargo
+    tramPassenger = "Tram", -- tram passenger
+    trainPassenger = "TP",  -- train passenger
+    trainCargo = "TC",      -- train cargo
+    waterPassenger = "WP",  -- water passenger
+    waterCargo = "WC",      -- water cargo
+    airPassenger = "AP",    -- air passenger
+    airCargo = "AC",        -- air cargo
+    unknown = "UNK",        -- unknown
+}
+local defaultLineType = {
+    localLineAddon = "LO",     -- local line
+    intercityLineAddon = "IC", -- intercity line
+    regionalLineAddon = "RE",  -- regional line
+}
+
 -- Add initialization function
-function State.init()
+function State.init(translateFunc)
+    translate = translateFunc
+    defaultTransportType = {
+        roadPassenger = translate("gui_settings_tab_transportType_default_roadPassenger"),   -- road passenger
+        roadCargo = translate("gui_settings_tab_transportType_default_roadCargo"),           -- road cargo
+        tramPassenger = translate("gui_settings_tab_transportType_default_tramPassenger"),   -- tram passenger
+        trainPassenger = translate("gui_settings_tab_transportType_default_trainPassenger"), -- train passenger
+        trainCargo = translate("gui_settings_tab_transportType_default_trainCargo"),         -- train cargo
+        waterPassenger = translate("gui_settings_tab_transportType_default_waterPassenger"), -- water passenger
+        waterCargo = translate("gui_settings_tab_transportType_default_waterCargo"),         -- water cargo
+        airPassenger = translate("gui_settings_tab_transportType_default_airPassenger"),     -- air passenger
+        airCargo = translate("gui_settings_tab_transportType_default_airCargo"),             -- air cargo
+        unknown = translate("gui_settings_tab_transportType_default_unknown"),               -- unknown
+    }
+    defaultLineType = {
+        localLineAddon = translate("gui_settings_tab_lineType_local_default"),         -- local line
+        intercityLineAddon = translate("gui_settings_tab_lineType_intercity_default"), -- intercity line
+        regionalLineAddon = translate("gui_settings_tab_lineType_regional_default"),   -- regional line
+    }
     if not State.instance then
         State.instance = {
             autoLineNamerSettings = {
@@ -31,23 +68,8 @@ function State.init()
                     enabled = true,
                     interval = 1,
                 },
-                transportType = {
-                    roadPassenger = "Bus",  -- road passenger
-                    roadCargo = "RC",       -- road cargo
-                    tramPassenger = "Tram", -- tram passenger
-                    trainPassenger = "TP",  -- train passenger
-                    trainCargo = "TC",      -- train cargo
-                    waterPassenger = "WP",  -- water passenger
-                    waterCargo = "WC",      -- water cargo
-                    airPassenger = "AP",    -- air passenger
-                    airCargo = "AC",        -- air cargo
-                    unknown = "UNK",        -- unknown
-                },
-                lineType = {
-                    localLineAddon = "LO",     -- local line
-                    intercityLineAddon = "IC", -- intercity line
-                    regionalLineAddon = "RE",  -- regional line
-                },
+                transportType = defaultTransportType,
+                lineType = defaultLineType,
                 cargoType = {
                     showTypeMap = {
                         full = 0,
@@ -73,7 +95,7 @@ end
 
 -- General Settings Getters
 function State.getSettings()
-    local instance = State.instance or State.init()
+    local instance = State.instance or State.init(translate)
     if instance and instance.autoLineNamerSettings then
         return instance.autoLineNamerSettings
     end
@@ -81,7 +103,7 @@ function State.getSettings()
 end
 
 function State.getAutoUpdateEnabled()
-    local instance = State.instance or State.init()
+    local instance = State.instance or State.init(translate)
     local settings = instance and instance.autoLineNamerSettings
     if settings and settings.autoUpdate then
         return settings.autoUpdate.enabled
@@ -90,7 +112,7 @@ function State.getAutoUpdateEnabled()
 end
 
 function State.getAutoUpdateInterval()
-    local instance = State.instance or State.init()
+    local instance = State.instance or State.init(translate)
     local settings = instance and instance.autoLineNamerSettings
     if settings and settings.autoUpdate then
         return settings.autoUpdate.interval
@@ -99,7 +121,7 @@ function State.getAutoUpdateInterval()
 end
 
 function State.getEnabled()
-    local instance = State.instance or State.init()
+    local instance = State.instance or State.init(translate)
     local settings = instance and instance.autoLineNamerSettings
     if settings and settings.enabled ~= nil then
         return settings.enabled
@@ -108,16 +130,16 @@ function State.getEnabled()
 end
 
 function State.getActiveConvention()
-    local instance = State.instance or State.init()
+    local instance = State.instance or State.init(translate)
     local settings = instance and instance.autoLineNamerSettings
     if settings and settings.activeConvention then
         return settings.activeConvention
     end
-    return "{transportType} {cargoTypes}-{townNames}-{lineType}-{lineNumber}"
+    return defaultConvention
 end
 
 function State.getTagPrefix()
-    local instance = State.instance or State.init()
+    local instance = State.instance or State.init(translate)
     local settings = instance and instance.autoLineNamerSettings
     if settings and settings.tagPrefix then
         return settings.tagPrefix
@@ -127,57 +149,57 @@ end
 
 -- Transport Type Getters
 function State.getTransportTypeSettings()
-    local instance = State.instance or State.init()
+    local instance = State.instance or State.init(translate)
     local settings = instance and instance.autoLineNamerSettings
     return (settings and settings.transportType) or {}
 end
 
 function State.getTransportType(key)
-    local instance = State.instance or State.init()
+    local instance = State.instance or State.init(translate)
     local tt = (instance and instance.autoLineNamerSettings and instance.autoLineNamerSettings.transportType) or {}
     return tt[key]
 end
 
 -- Line Type Getters
 function State.getLineTypeSettings()
-    local instance = State.instance or State.init()
+    local instance = State.instance or State.init(translate)
     local settings = instance and instance.autoLineNamerSettings
     return (settings and settings.lineType) or {}
 end
 
 function State.getLineType(key)
-    local instance = State.instance or State.init()
+    local instance = State.instance or State.init(translate)
     local lt = (instance and instance.autoLineNamerSettings and instance.autoLineNamerSettings.lineType) or {}
     return lt[key]
 end
 
 -- Cargo Type Getters
 function State.getCargoTypeSettings()
-    local instance = State.instance or State.init()
+    local instance = State.instance or State.init(translate)
     local settings = instance and instance.autoLineNamerSettings
     return (settings and settings.cargoType) or {}
 end
 
 function State.getCargoTypeSeparator()
-    local instance = State.instance or State.init()
+    local instance = State.instance or State.init(translate)
     local ct = (instance and instance.autoLineNamerSettings and instance.autoLineNamerSettings.cargoType) or {}
     return ct.separator or ","
 end
 
 function State.getCargoTypeShowType()
-    local instance = State.instance or State.init()
+    local instance = State.instance or State.init(translate)
     local ct = (instance and instance.autoLineNamerSettings and instance.autoLineNamerSettings.cargoType) or {}
     return ct.showType or 0
 end
 
 function State.getTownNameShowType()
-    local instance = State.instance or State.init()
+    local instance = State.instance or State.init(translate)
     local tn = (instance and instance.autoLineNamerSettings and instance.autoLineNamerSettings.townName) or {}
     return tn.showType or 1
 end
 
 function State.getTownNameSeparator()
-    local instance = State.instance or State.init()
+    local instance = State.instance or State.init(translate)
     local tn = (instance and instance.autoLineNamerSettings and instance.autoLineNamerSettings.townName) or {}
     return tn.separator or "-"
 end
@@ -188,7 +210,7 @@ function State.setAutoUpdateEnabled(enabled)
         log.error("Invalid enabled value: " .. tostring(enabled))
         return
     end
-    local instance = State.instance or State.init() -- Get single instance
+    local instance = State.instance or State.init(translate) -- Get single instance
     if not instance then return end
     instance.autoLineNamerSettings = instance.autoLineNamerSettings or {}
     instance.autoLineNamerSettings.autoUpdate = instance.autoLineNamerSettings.autoUpdate or {}
@@ -200,7 +222,7 @@ function State.setAutoUpdateInterval(interval)
         log.error("Invalid interval value: " .. tostring(interval))
         return
     end
-    local instance = State.instance or State.init() -- Get single instance
+    local instance = State.instance or State.init(translate) -- Get single instance
     if not instance then return end
     instance.autoLineNamerSettings = instance.autoLineNamerSettings or {}
     instance.autoLineNamerSettings.autoUpdate = instance.autoLineNamerSettings.autoUpdate or {}
@@ -212,7 +234,7 @@ function State.setEnabled(enabled)
         log.error("Invalid enabled value: " .. tostring(enabled))
         return
     end
-    local instance = State.instance or State.init() -- Get single instance
+    local instance = State.instance or State.init(translate) -- Get single instance
     if not instance then return end
     instance.autoLineNamerSettings = instance.autoLineNamerSettings or {}
     instance.autoLineNamerSettings.enabled = enabled
@@ -223,7 +245,7 @@ function State.setActiveConvention(convention)
         log.error("Invalid convention value: " .. tostring(convention))
         return
     end
-    local instance = State.instance or State.init()
+    local instance = State.instance or State.init(translate)
     if not instance then return end
     instance.autoLineNamerSettings = instance.autoLineNamerSettings or {}
     instance.autoLineNamerSettings.activeConvention = convention
@@ -234,7 +256,7 @@ function State.setTagPrefix(prefix)
         log.error("Invalid prefix value: " .. tostring(prefix))
         return
     end
-    local instance = State.instance or State.init()
+    local instance = State.instance or State.init(translate)
     if not instance then return end
     instance.autoLineNamerSettings = instance.autoLineNamerSettings or {}
     instance.autoLineNamerSettings.tagPrefix = prefix
@@ -242,7 +264,7 @@ end
 
 -- Transport Type Setters
 function State.setTransportType(key, value)
-    local instance = State.instance or State.init()
+    local instance = State.instance or State.init(translate)
     if not instance then return end
     instance.autoLineNamerSettings = instance.autoLineNamerSettings or {}
     instance.autoLineNamerSettings.transportType = instance.autoLineNamerSettings.transportType or {}
@@ -251,7 +273,7 @@ end
 
 -- Line Type Setters
 function State.setLineType(key, value)
-    local instance = State.instance or State.init()
+    local instance = State.instance or State.init(translate)
     if not instance then return end
     instance.autoLineNamerSettings = instance.autoLineNamerSettings or {}
     instance.autoLineNamerSettings.lineType = instance.autoLineNamerSettings.lineType or {}
@@ -260,7 +282,7 @@ end
 
 -- Cargo Type Setters
 function State.setCargoType(key, value)
-    local instance = State.instance or State.init()
+    local instance = State.instance or State.init(translate)
     if not instance then return end
     instance.autoLineNamerSettings = instance.autoLineNamerSettings or {}
     instance.autoLineNamerSettings.cargoType = instance.autoLineNamerSettings.cargoType or {}
@@ -272,7 +294,7 @@ function State.setCargoTypeSeparator(separator)
         log.error("Invalid separator value: " .. tostring(separator))
         return
     end
-    local instance = State.instance or State.init()
+    local instance = State.instance or State.init(translate)
     if not instance then return end
     instance.autoLineNamerSettings = instance.autoLineNamerSettings or {}
     instance.autoLineNamerSettings.cargoType = instance.autoLineNamerSettings.cargoType or {}
@@ -284,7 +306,7 @@ function State.setCargoTypeShowType(showType)
         log.error("Invalid showType value: " .. tostring(showType))
         return
     end
-    local instance = State.instance or State.init()
+    local instance = State.instance or State.init(translate)
     if not instance then return end
     instance.autoLineNamerSettings = instance.autoLineNamerSettings or {}
     instance.autoLineNamerSettings.cargoType = instance.autoLineNamerSettings.cargoType or {}
@@ -292,7 +314,7 @@ function State.setCargoTypeShowType(showType)
 end
 
 function State.setTownName(key, value)
-    local instance = State.instance or State.init()
+    local instance = State.instance or State.init(translate)
     if not instance then return end
     instance.autoLineNamerSettings = instance.autoLineNamerSettings or {}
     instance.autoLineNamerSettings.townName = instance.autoLineNamerSettings.townName or {}
@@ -304,7 +326,7 @@ function State.setTownNameShowType(showType)
         log.error("Invalid showType value: " .. tostring(showType))
         return
     end
-    local instance = State.instance or State.init()
+    local instance = State.instance or State.init(translate)
     if not instance then return end
     instance.autoLineNamerSettings = instance.autoLineNamerSettings or {}
     instance.autoLineNamerSettings.townName = instance.autoLineNamerSettings.townName or {}
@@ -316,7 +338,7 @@ function State.setTownNameSeparator(separator)
         log.error("Invalid separator value: " .. tostring(separator))
         return
     end
-    local instance = State.instance or State.init()
+    local instance = State.instance or State.init(translate)
     if not instance then return end
     instance.autoLineNamerSettings = instance.autoLineNamerSettings or {}
     instance.autoLineNamerSettings.townName = instance.autoLineNamerSettings.townName or {}
@@ -325,7 +347,7 @@ end
 
 -- Reset function
 function State.resetSettings()
-    local instance = State.instance or State.init()
+    local instance = State.instance or State.init(translate)
     instance.autoLineNamerSettings = {
         activeConvention = "{transportType} {cargoTypes}-{townNames}-{lineType}-{lineNumber}",
         tagPrefix = "Cst",
@@ -334,23 +356,8 @@ function State.resetSettings()
             enabled = true,
             interval = 1,
         },
-        transportType = {
-            roadPassenger = "Bus",
-            roadCargo = "RC",
-            tramPassenger = "Tram",
-            trainPassenger = "TP",
-            trainCargo = "TC",
-            waterPassenger = "WP",
-            waterCargo = "WC",
-            airPassenger = "AP",
-            airCargo = "AC",
-            unknown = "UNK",
-        },
-        lineType = {
-            localLineAddon = "LO",
-            intercityLineAddon = "IC",
-            regionalLineAddon = "RE",
-        },
+        transportType = defaultTransportType,
+        lineType = defaultLineType,
         cargoType = {
             showTypeMap = {
                 full = 0,
