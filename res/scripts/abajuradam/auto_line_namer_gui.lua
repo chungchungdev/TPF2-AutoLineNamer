@@ -90,18 +90,16 @@ function GUIHelper.gui_initSettingsWindow()
     local tabWidget = api.gui.comp.TabWidget.new("NORTH")
 
     -- GENERAL SETTINGS
-    local generalSettingsLayout = api.gui.layout.BoxLayout.new("HORIZONTAL")
+    local generalSettingsLayout = api.gui.layout.BoxLayout.new("VERTICAL")
     local generalSettingsWrapper = api.gui.comp.Component.new("generalSettingsWrapper")
     generalSettingsWrapper:setLayout(generalSettingsLayout)
     tabWidget:addTab(api.gui.comp.TextView.new(_("gui_settings_tab_general")), generalSettingsWrapper)
-
-    local generalLabelLayout = api.gui.layout.BoxLayout.new("VERTICAL")
-    local generalInputLayout = api.gui.layout.BoxLayout.new("VERTICAL")
 
     -- (preview helpers are module-level; they are defined above so GUI
     -- event callbacks can call updatePreview())
 
     -- Toggle for enabling/disabling the Auto Line Namer
+    local setting_row_Enabling = api.gui.layout.BoxLayout.new("HORIZONTAL")
     local header_EnableLineManager = api.gui.comp.TextView.new(_("gui_settings_tab_general_enabling_title"))
     header_EnableLineManager:setTooltip(_("gui_settings_tab_general_enabling_tooltip"))
     local checkBox_enableLineManager = api.gui.comp.CheckBox.new(_("gui_settings_tab_general_enabling_description"))
@@ -109,10 +107,11 @@ function GUIHelper.gui_initSettingsWindow()
     checkBox_enableLineManager:onToggle(function(selected)
         ALNHelper.sendScriptCommand("settings_gui", "linemanager_enabled", selected)
     end)
-    generalLabelLayout:addItem(header_EnableLineManager)
-    generalInputLayout:addItem(checkBox_enableLineManager)
+    setting_row_Enabling:addItem(header_EnableLineManager)
+    setting_row_Enabling:addItem(checkBox_enableLineManager)
 
     -- Prefix for lines that should not be renamed
+    local setting_row_Prefix = api.gui.layout.BoxLayout.new("HORIZONTAL")
     local header_TagPrefix = api.gui.comp.TextView.new(_("gui_settings_tab_general_prefix_title"))
     header_TagPrefix:setTooltip(_("gui_settings_tab_general_prefix_tooltip"))
     local textInputField_tagPrefix = api.gui.comp.TextInputField.new(_("gui_settings_tab_general_prefix_description"))
@@ -120,9 +119,10 @@ function GUIHelper.gui_initSettingsWindow()
     textInputField_tagPrefix:onChange(function(text)
         ALNHelper.sendScriptCommand("settings_gui", "tagPrefix", text)
     end)
-    generalLabelLayout:addItem(header_TagPrefix)
-    generalInputLayout:addItem(textInputField_tagPrefix)
+    setting_row_Prefix:addItem(header_TagPrefix)
+    setting_row_Prefix:addItem(textInputField_tagPrefix)
 
+    local setting_row_Convention = api.gui.layout.BoxLayout.new("HORIZONTAL")
     local header_ActiveConvention = api.gui.comp.TextView.new(_("gui_settings_tab_general_convention_title"))
     header_ActiveConvention:setTooltip(_("gui_settings_tab_general_convention_tooltip"))
     local textInputField_activeConvention = api.gui.comp.TextInputField.new(_(
@@ -132,17 +132,19 @@ function GUIHelper.gui_initSettingsWindow()
         ALNHelper.sendScriptCommand("settings_gui", "activeConvention", text)
         updatePreview()
     end)
-    generalLabelLayout:addItem(header_ActiveConvention)
-    generalInputLayout:addItem(textInputField_activeConvention)
+    setting_row_Convention:addItem(header_ActiveConvention)
+    setting_row_Convention:addItem(textInputField_activeConvention)
 
     -- Preview UI: show a live example of the current convention
+    local setting_row_Preview = api.gui.layout.BoxLayout.new("HORIZONTAL")
     local header_Preview = api.gui.comp.TextView.new(_("gui_settings_preview_title"))
     header_Preview:setTooltip(_("gui_settings_preview_tooltip"))
     previewText = api.gui.comp.TextView.new(makePreviewFromState())
     previewText:setTooltip(_("gui_settings_preview_updates_tooltip"))
-    generalLabelLayout:addItem(header_Preview)
-    generalInputLayout:addItem(previewText)
+    setting_row_Preview:addItem(header_Preview)
+    setting_row_Preview:addItem(previewText)
 
+    local setting_row_AutoUpdate = api.gui.layout.BoxLayout.new("HORIZONTAL")
     local autoUpdate_Layout = api.gui.layout.BoxLayout.new("HORIZONTAL")
     local header_autoUpdate = api.gui.comp.TextView.new(_("gui_settings_tab_general_autoUpdate_title"))
     header_autoUpdate:setTooltip(_("gui_settings_tab_general_autoUpdate_tooltip"))
@@ -163,11 +165,27 @@ function GUIHelper.gui_initSettingsWindow()
     autoUpdate_Layout:addItem(checkBox_autoUpdate)
     autoUpdate_Layout:addItem(textInputField_autoUpdateInterval)
     autoUpdate_Layout:addItem(textView_autoUpdateInterval)
-    generalLabelLayout:addItem(header_autoUpdate)
-    generalInputLayout:addItem(autoUpdate_Layout)
+    setting_row_AutoUpdate:addItem(header_autoUpdate)
+    setting_row_AutoUpdate:addItem(autoUpdate_Layout)
 
-    generalSettingsLayout:addItem(generalLabelLayout)
-    generalSettingsLayout:addItem(generalInputLayout)
+    -- Make all setting titles same width
+    local titleComponents = { header_EnableLineManager, header_TagPrefix, header_ActiveConvention,
+        header_Preview, header_autoUpdate }
+
+    local maxWidth = 0
+    for _, comp in ipairs(titleComponents) do
+        maxWidth = math.max(maxWidth, comp:calcMinimumSize().w)
+    end
+    -- the Spacing between 1st and 2nd column is somehow larger than that of other tabs
+    for _, comp in ipairs(titleComponents) do
+        comp:setMinimumSize(api.gui.util.Size.new(maxWidth, 0))
+    end
+
+    generalSettingsLayout:addItem(setting_row_Enabling)
+    generalSettingsLayout:addItem(setting_row_Prefix)
+    generalSettingsLayout:addItem(setting_row_Convention)
+    generalSettingsLayout:addItem(setting_row_Preview)
+    generalSettingsLayout:addItem(setting_row_AutoUpdate)
 
     -- TRANSPORT TYPE SETTINGS
     local transportTypeSettingsLayout = api.gui.layout.BoxLayout.new("HORIZONTAL")
