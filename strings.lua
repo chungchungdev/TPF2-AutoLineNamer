@@ -92,7 +92,7 @@ function data()
             ["gui_settings_tab_debug"] = "Debug",
             ["gui_settings_tab_debug_logLevel_title"] = "Log Level:",
             ["gui_settings_tab_debug_reset_title"] = "Reset Settings",
-            ["gui_settings_preview_title"] = "Preview",
+            ["gui_settings_preview_title"] = "Preview:",
             ["gui_settings_preview_tooltip"] = "A live preview of how the current convention will render",
             ["gui_settings_preview_updates_tooltip"] =
             "Preview updates live as you change the convention or related settings",
@@ -175,7 +175,7 @@ function data()
             ["gui_settings_tab_debug"] = "Debug",
             ["gui_settings_tab_debug_logLevel_title"] = "Log-Level:",
             ["gui_settings_tab_debug_reset_title"] = "Einstellungen zurücksetzen",
-            ["gui_settings_preview_title"] = "Vorschau",
+            ["gui_settings_preview_title"] = "Vorschau:",
             ["gui_settings_preview_tooltip"] = "Eine Live-Vorschau, wie die aktuelle Konvention gerendert wird",
             ["gui_settings_preview_updates_tooltip"] =
             "Die Vorschau wird live aktualisiert, wenn Sie die Konvention oder verwandte Einstellungen ändern",
@@ -257,7 +257,7 @@ function data()
             ["gui_settings_tab_debug"] = "Отладка",
             ["gui_settings_tab_debug_logLevel_title"] = "Уровень Логов:",
             ["gui_settings_tab_debug_reset_title"] = "Сбросить Настройки",
-            ["gui_settings_preview_title"] = "Предпросмотр",
+            ["gui_settings_preview_title"] = "Предпросмотр:",
             ["gui_settings_preview_tooltip"] = "Живой пример отображения текущего шаблона",
             ["gui_settings_preview_updates_tooltip"] =
             "Предпросмотр обновляется в реальном времени при изменении шаблона или сопутствующих настроек",
@@ -339,7 +339,7 @@ function data()
             ["gui_settings_tab_debug"] = "Hata Ayıklama",
             ["gui_settings_tab_debug_logLevel_title"] = "Log Seviyesi:",
             ["gui_settings_tab_debug_reset_title"] = "Ayarları Sıfırla",
-            ["gui_settings_preview_title"] = "Önizleme",
+            ["gui_settings_preview_title"] = "Önizleme:",
             ["gui_settings_preview_tooltip"] = "Mevcut şablonun nasıl görüneceğinin canlı önizlemesi",
             ["gui_settings_preview_updates_tooltip"] =
             "Önizleme, şablonu veya ilgili ayarları değiştirirken canlı olarak güncellenir",
@@ -434,7 +434,7 @@ function data()
             ["gui_settings_tab_debug"] = "偵錯",
             ["gui_settings_tab_debug_logLevel_title"] = "日誌層級：",
             ["gui_settings_tab_debug_reset_title"] = "重置設定",
-            ["gui_settings_preview_title"] = "預覽",
+            ["gui_settings_preview_title"] = "預覽：",
             ["gui_settings_preview_tooltip"] = "即時預覽目前命名規則的效果",
             ["gui_settings_preview_updates_tooltip"] =
             "預覽會在你更改設定後即時更新",
