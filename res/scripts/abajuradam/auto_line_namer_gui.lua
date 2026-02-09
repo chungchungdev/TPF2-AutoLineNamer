@@ -88,6 +88,7 @@ function GUIHelper.gui_initSettingsWindow()
     end)
 
     local tabWidget = api.gui.comp.TabWidget.new("NORTH")
+    tabWidget:setDeselectAllowed(false)
 
     -- GENERAL SETTINGS
     local generalSettingsLayout = api.gui.layout.BoxLayout.new("VERTICAL")
