@@ -196,6 +196,10 @@ Additional developer pointers:
 
 - Open a GitHub issue for bugs or feature requests. PRs are welcome — keep changes small and include a short test plan.
 
+## Contributors
+
+- chungchungdev - [zh_HK localization, localizable default convention, fix general tab not vertically aligned]
+
 ## License
 
 - This mod is distributed under the MIT license. See `LICENSE` for details.
